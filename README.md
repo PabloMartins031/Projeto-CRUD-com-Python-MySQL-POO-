@@ -1,265 +1,197 @@
 # Projeto-CRUD-com-Python-MySQL-POO-
 📌 Descrição
+Este projeto é um sistema CRUD (Create, Read, Update, Delete) desenvolvido em Python utilizando MySQL como banco de dados.
 
-Este projeto implementa um CRUD básico utilizando:
+O sistema aplica o padrão DAO (Data Access Object), separando responsabilidade entre camadas e organizando o código de forma estruturada, semelhante a projetos reais de backend.
 
-Programação Orientada a Objetos (POO)
+---
 
-MySQL como banco de dados
+# 🎯 Objetivo
 
-mysql-connector-python para conexão
+Praticar:
 
-Arquitetura em camadas (Model + DAO + Main)
+- Conexão com banco de dados MySQL
+- Organização em camadas
+- Orientação a Objetos
+- Separação de responsabilidades
+- Estrutura profissional de backend
+- Manipulação de dados via terminal
 
-O objetivo é demonstrar como integrar classes Python com persistência em banco de dados relacional.
+---
 
-🛠 Tecnologias Utilizadas
+# 🏗 Estrutura do Projeto
 
-Python 3.x
-
-MySQL Server
-
-mysql-connector-python
-
-Ambiente virtual (venv)
-
-⚙️ Instalação Passo a Passo
-1️⃣ Instalar Python
-
-Baixe e instale:
-
-https://www.python.org/downloads/
-
-Após instalar, verifique:
-
-python --version
-
-ou
-
-py --version
-2️⃣ Criar Ambiente Virtual
-
-Dentro da pasta do projeto:
-
-python -m venv .venv
-
-Ativar o ambiente:
-
-Windows:
-.venv\Scripts\activate
-Linux / Mac:
-source .venv/bin/activate
-3️⃣ Instalar Dependência
-pip install mysql-connector-python
-
-Verifique se instalou corretamente:
-
-pip list
-4️⃣ Instalar MySQL Server
-
-Baixe:
-
-https://dev.mysql.com/downloads/
-
-Durante a instalação:
-
-Defina usuário: root
-
-Defina senha
-
-Configure porta padrão: 3306
-
-Após instalar, teste no terminal:
-
-mysql -u root -p
-🗄 Configuração do Banco de Dados
-
-Dentro do MySQL, execute:
-
-CREATE DATABASE customers;
-
-USE customers;
-
-CREATE TABLE customers (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100),
-    email VARCHAR(100)
-);
-📂 Estrutura do Projeto
 Projeto/
 │
-├── Datebase.py
 ├── Main.py
-│
-├── Dao/
-│   └── User_dao.py
-│
-└── models/
-    └── User.py
-📄 Explicação dos Arquivos
-🔹 Datebase.py
+├── Database.py
+├── models/
+│   └── User.py
+└── Dao/
+    └── User_dao.py
 
-Responsável por criar a conexão com o MySQL.
+---
+
+# 📂 Responsabilidade de Cada Arquivo
+
+## 🔹 Main.py
+Camada de controle e interação com o usuário.
+
+Responsável por:
+- Receber dados via input
+- Chamar métodos do DAO
+- Exibir resultados no terminal
+- Controlar o fluxo do sistema (menu)
+
+---
+
+## 🔹 Database.py
+Responsável por:
+- Criar e retornar a conexão com o MySQL
+- Centralizar configurações de host, usuário, senha e banco
+
+Exemplo:
+
 
 import mysql.connector
 
 def create_connect():
-    return mysql.connector.connect(
-        host="127.0.0.1",
-        user="root",
-        password="SUA_SENHA",
-        port=3306,
-        database="customers"
-    )
+return mysql.connector.connect(
+host="127.0.0.1",
+user="root",
+password="sua_senha",
+database="customers"
+)
 
-Função:
 
-Centraliza a conexão
+---
 
-Evita repetição de código
+## 🔹 models/User.py
+Define a estrutura do objeto User.
 
-Facilita manutenção
+Representa um registro da tabela `users`.
 
-🔹 models/User.py
+Exemplo:
 
-Representa a entidade do sistema.
 
 class User:
-    def __init__(self, name, email, id=None):
-        self.id = id
-        self.name = name
-        self.email = email
+def init(self, id=None, name=None, email=None):
+self.id = id
+self.name = name
+self.email = email
 
-Função:
 
-Representa um registro da tabela
+---
 
-Não possui SQL
+## 🔹 Dao/User_dao.py
+Camada responsável por executar comandos SQL.
 
-Apenas modela os dados
+Métodos implementados:
 
-🔹 Dao/User_dao.py
+- save() → CREATE
+- view() → READ (listar todos)
+- find_by_id() → READ por ID
+- update() → UPDATE
+- delete() → DELETE
 
-Responsável pelas operações no banco.
+---
 
-from Datebase import create_connect
-from models.User import User
+# 🗄 Banco de Dados
 
-class UserDao:
+Banco utilizado:
 
-    def save(self, user):
-        connect = create_connect()
-        cursor = connect.cursor()
+customers
 
-        sql = "INSERT INTO customers (name, email) VALUES (%s, %s)"
-        values = (user.name, user.email)
+Tabela:
 
-        cursor.execute(sql, values)
-        connect.commit()
+users
 
-        cursor.close()
-        connect.close()
+Estrutura da tabela:
 
-    def view(self):
-        connect = create_connect()
-        cursor = connect.cursor()
 
-        cursor.execute("SELECT id, name, email FROM customers")
-        result = cursor.fetchall()
+CREATE TABLE users (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(100),
+email VARCHAR(100)
+);
 
-        users = []
-        for line in result:
-            user = User(name=line[1], email=line[2], id=line[0])
-            users.append(user)
 
-        cursor.close()
-        connect.close()
+---
 
-        return users
+# ⚙️ Funcionalidades Implementadas
 
-Função:
+## ✅ Criar usuário
+Insere um novo registro no banco de dados.
 
-Executar SQL
+## ✅ Listar usuários
+Retorna todos os usuários cadastrados.
 
-Inserir dados
+## ✅ Buscar usuário por ID
+Retorna um usuário específico.
 
-Buscar dados
+## ✅ Atualizar usuário
+Atualiza nome e email de um usuário pelo ID.
 
-Converter registros do banco em objetos
+## ✅ Deletar usuário
+Remove um registro do banco pelo ID.
 
-🔹 Main.py
+---
 
-Responsável por executar o sistema.
+# 🔄 Fluxo do Sistema
 
-from models.User import User
-from Dao.User_dao import UserDao
+1. Usuário escolhe uma opção no menu.
+2. Main.py recebe o input.
+3. O método correspondente do UserDao é chamado.
+4. O DAO executa o comando SQL.
+5. O resultado retorna ao Main.py.
+6. A informação é exibida no terminal.
 
-dao = UserDao()
+---
 
-# Criar usuário
-user = User(name="Pablo", email="pablo@gmail.com")
-dao.save(user)
+# 🧠 Conceitos Aplicados
 
-# Listar usuários
-users = dao.view()
+- CRUD
+- DAO Pattern
+- Separação de camadas
+- Orientação a Objetos
+- Conexão com banco relacional
+- Uso de cursor.rowcount para validar operações
+- Organização modular de projeto
 
-for u in users:
-    print(u.id, u.name, u.email)
+---
 
-Função:
+# 🚀 Como Executar
 
-Criar objetos
+1️⃣ Instale a dependência:
 
-Chamar métodos do DAO
+pip install mysql-connector-python
 
-Controlar fluxo da aplicação
+2️⃣ Configure o banco de dados no arquivo Database.py.
 
-▶️ Como Executar o Projeto
-
-Ative o ambiente virtual
-
-Certifique-se que o MySQL está rodando
-
-Execute:
+3️⃣ Execute o sistema:
 
 python Main.py
 
-Se tudo estiver correto, os usuários cadastrados serão exibidos no terminal.
+---
 
-🧠 Conceitos Aplicados
+# 📈 Possíveis Melhorias Futuras
 
-Programação Orientada a Objetos
+- Implementar tratamento de exceções (try/except)
+- Usar context manager (with) para gerenciar conexão
+- Criar camada Service
+- Transformar em API REST com Flask ou FastAPI
+- Implementar autenticação
+- Criar testes automatizados
+- Usar variáveis de ambiente (.env)
 
-Separação de responsabilidades
+---
 
-Camada de acesso a dados (DAO)
+# 👨‍💻 Autor
 
-Conexão com banco relacional
+Pablo Martins
 
-CRUD básico
+---
 
-🚀 Próximas Melhorias
+# 📌 Finalidade
 
-Implementar update()
-
-Implementar delete()
-
-Adicionar tratamento de exceções
-
-Criar menu interativo no terminal
-
-Implementar padrão Repository
-
-Migrar para ORM futuramente
-
-📌 Conclusão
-
-Este projeto demonstra como integrar Python com MySQL utilizando boas práticas básicas de arquitetura em camadas.
-
-Ele serve como base para evoluir para:
-
-APIs REST
-
-Frameworks como Flask ou Django
-
-Sistemas web completos
+Projeto com finalidade educacional para consolidação de fundamentos de backend com Python e banco de dados relacional.
