@@ -1,0 +1,48 @@
+# =========================
+# Ambiente Virtual
+# =========================
+.venv/
+venv/
+env/
+
+# =========================
+# Arquivos compilados Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# =========================
+# Arquivos de ambiente / configuração
+# =========================
+.env
+.env.*
+*.env
+
+# =========================
+# Configurações do VSCode
+# =========================
+.vscode/
+
+# =========================
+# Configurações do PyCharm
+# =========================
+.idea/
+
+# =========================
+# Arquivos de sistema (Windows / Mac)
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Arquivos de log
+# =========================
+*.log
+
+# =========================
+# Arquivos temporários
+# =========================
+*.tmp
+*.bak
